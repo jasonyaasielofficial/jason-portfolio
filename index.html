@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<title>Jason Yaasiel · Information Systems Undergraduate</title>
-<meta name="description" content="Portfolio of Jason Yaasiel, an Information Systems undergraduate at Sabaragamuwa University of Sri Lanka, seeking an internship in cybersecurity, networking and software development."/>
+<title>Kavalan Jason Yaasiel · Information Systems Undergraduate</title>
+<meta name="description" content="Portfolio of Kavalan Jason Yaasiel, an Information Systems undergraduate at Sabaragamuwa University of Sri Lanka, seeking an internship in cybersecurity, networking and software development."/>
 <meta name="color-scheme" content="light dark"/>
 <meta name="theme-color" content="#F1F4F9" id="meta-theme"/>
 <script>
@@ -121,8 +121,10 @@ header.nav.scrolled{border-color:var(--line)}
 .nav-links{display:flex;gap:4px}
 .nav-links a{padding:8px 14px;border-radius:999px;font-size:.95rem;font-weight:500;color:var(--ink2);transition:background .2s,color .2s}
 .nav-links a:hover{color:var(--ink);background:var(--blue-soft)}
+.nav-links .menu-cv{display:none}
 .nav-links a.active{color:var(--blue-text);background:var(--blue-soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 .98rem var(--body);padding:13px 24px;min-height:46px;border-radius:12px;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.btn svg{width:18px;height:18px;flex:none}
 .btn-solid{background:var(--blue);color:var(--on-blue)}
 .btn-solid:hover{background:var(--blue-hover);transform:translateY(-2px);box-shadow:0 12px 24px -10px var(--blue)}
 .btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
@@ -245,10 +247,8 @@ section.block{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
 .proj-points{display:grid;gap:12px;margin-bottom:28px;max-width:38em}
 .proj-points li{position:relative;padding-left:26px}
 .proj-points li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:2px;background:var(--blue);border-radius:2px}
-.team{display:flex;align-items:center;gap:12px;padding:20px 0;border-top:1px solid var(--line);margin-bottom:22px}
-.team i{width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--blue-soft);animation:ping2 2.4s infinite;flex:none}
-@keyframes ping2{50%{box-shadow:0 0 0 8px transparent}}
-.team p{font-size:1rem;font-weight:600;color:var(--ink)}
+.team-line{display:flex;align-items:center;gap:12px;padding:20px 0;border-top:1px solid var(--line);margin-bottom:22px;font-weight:600}
+.team-line svg{width:36px;height:36px;padding:8px;border-radius:50%;background:var(--blue-soft);color:var(--blue-text);flex:none}
 .proj-side{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding:22px 28px;border:1.5px dashed var(--link);border-radius:20px}
 .proj-side h3{font-size:1.3rem;letter-spacing:-.02em}
 .proj-side p{color:var(--ink2);font-size:.98rem;max-width:34em;margin-top:4px}
@@ -281,7 +281,7 @@ section.block{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
 .certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .cert{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:background-color .35s,border-color .35s,transform .3s}
 @media (hover:hover){.cert:hover{transform:translateY(-4px);border-color:var(--amber)}}
-.cert svg{flex:none;width:34px;height:34px;color:var(--blue)}
+.cert svg{flex:none;width:34px;height:34px}
 .cert h4{font:700 1.15rem var(--display);letter-spacing:-.02em;line-height:1.2}
 .cert p{color:var(--ink2);font-size:.95rem;margin-top:4px}
 
@@ -330,6 +330,7 @@ footer a:hover{color:#fff}
   #menu-btn{display:inline-flex}
   .nav-links.open{display:flex;position:absolute;left:0;right:0;top:68px;flex-direction:column;gap:2px;background:var(--paper);padding:12px clamp(20px,4vw,48px) 22px;border-bottom:1px solid var(--line);box-shadow:0 24px 30px -20px rgba(0,0,0,.35);max-height:calc(100vh - 68px);overflow:auto}
   .nav-links.open a{padding:15px 16px;font-size:1.08rem;border-radius:14px}
+  .nav-links.open .menu-cv{display:flex;color:var(--blue-text);font-weight:600;border:1.5px solid var(--line);margin-top:8px;justify-content:center}
 }
 @media (max-width:640px){
   body{font-size:1rem}
@@ -345,8 +346,7 @@ footer a:hover{color:#fff}
   .lang-list li{flex-direction:column;gap:0}
   .proj-side{padding:20px}
   .proj-side .btn{width:100%}
-  .stats{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat:last-child{grid-column:1/-1}
+  .stats{gap:12px;grid-template-columns:1fr}
   .stat{padding:18px 16px;border-radius:18px}
   .graph-panel{border-radius:24px}
   .contact-actions .btn{flex:1 1 100%}
@@ -383,7 +383,9 @@ footer a:hover{color:#fff}
       <a href="#experience">Experience</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
+      <a href="#" data-cv class="menu-cv">Download my CV</a>
     </nav>
+    <a href="#" data-cv class="btn btn-line btn-sm nav-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>Download CV</a>
     <a href="mailto:jasonyaasielofficial@gmail.com" class="btn btn-solid btn-sm nav-cta">Email me</a>
     <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch to dark mode">
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -402,32 +404,29 @@ footer a:hover{color:#fff}
   <div class="wrap hero-grid">
     <div>
       <div class="byline">
-        <span class="mono-badge" aria-hidden="true">JY</span>
-        <span>Jason Yaasiel<small>Information Systems undergraduate</small></span>
+        <span class="mono-badge" aria-hidden="true">KJ</span>
+        <span>Kavalan Jason Yaasiel<small>Information Systems undergraduate</small></span>
       </div>
       <h1>Bridging business<br/><span class="grad">and technology.</span></h1>
       <p class="exploring" aria-hidden="true"><span class="live"></span><span>Exploring <b id="type">cybersecurity</b><i class="caret"></i></span></p>
       <p class="lead">I study Information Systems at Sabaragamuwa University of Sri Lanka, with hands-on coursework in C, web development, databases and networking. I'm looking for an internship where I can grow in cybersecurity, networking and software development.</p>
       <div class="hero-cta">
         <a href="mailto:jasonyaasielofficial@gmail.com" class="btn btn-solid">Email me</a>
-        <a href="#" class="btn btn-line" data-cv target="_blank" rel="noopener noreferrer">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
-          Download my CV
-        </a>
+        <a href="#" data-cv class="btn btn-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>Download my CV</a>
         <a href="#projects" class="btn btn-line">See my projects</a>
       </div>
       <dl class="facts">
-        <div><dt>Studying</dt><dd>B.Sc. (Hons) Information Systems</dd></div>
+        <div><dt>Studying</dt><dd>B.Sc. (Hons) Information Systems, 2024/25 Batch</dd></div>
         <div><dt>Based in</dt><dd>Batticaloa, Sri Lanka</dd></div>
         <div><dt>Looking for</dt><dd>Internship</dd></div>
       </dl>
     </div>
 
     <div class="graph-panel glow" id="graph-panel">
-      <svg id="graph" viewBox="0 0 600 540" role="img" aria-label="Network diagram: Information Systems at the centre, connected to business strengths on one side and technical skills on the other."></svg>
+      <svg id="graph" viewBox="0 0 600 540" role="img" aria-label="Network diagram: Information Systems at the centre, connected to the A/L subjects Accounting, Economics and ICT on one side and technical skills on the other."></svg>
       <div class="legend">
+        <span><i class="k-biz"></i>A/L subjects</span>
         <span><i class="k-tech"></i>Technology</span>
-        <span><i class="k-biz"></i>Business and people</span>
       </div>
     </div>
   </div>
@@ -442,7 +441,7 @@ footer a:hover{color:#fff}
       <span>Databases</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
       <span>Web development</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
       <span>C programming</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
-      <span>ICT</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
+      <span>Leadership</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
     </div>
     <div class="ticker-set">
       <span>Cybersecurity</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
@@ -450,7 +449,7 @@ footer a:hover{color:#fff}
       <span>Databases</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
       <span>Web development</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
       <span>C programming</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
-      <span>ICT</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
+      <span>Leadership</span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.3 5.7 11.2 12 12-6.3.8-11.2 5.7-12 12-.8-6.3-5.7-11.2-12-12C6.3 11.2 11.2 6.3 12 0z"/></svg>
     </div>
   </div>
 </div>
@@ -458,7 +457,7 @@ footer a:hover{color:#fff}
 <!-- HIGHLIGHTS -->
 <section id="highlights" aria-label="Highlights">
   <div class="wrap stats">
-    <div class="stat glow rv"><span class="n" data-count="2">2</span><span class="l">Certifications at IVTC</span></div>
+    <div class="stat glow rv"><span class="n" data-count="2">2</span><span class="l">Certifications completed at IVTC</span></div>
     <div class="stat glow rv" style="--d:.08s"><span class="n" data-count="127" data-prefix="#">#127</span><span class="l">District rank, A/L Commerce</span></div>
     <div class="stat glow rv" style="--d:.16s"><span class="n" data-count="1.2644" data-dec="4">1.2644</span><span class="l">A/L Z-score</span></div>
   </div>
@@ -475,7 +474,7 @@ footer a:hover{color:#fff}
         <div><dt>Degree</dt><dd>B.Sc. (Hons) in Information Systems</dd></div>
         <div><dt>Batch</dt><dd>2024/25 Batch</dd></div>
         <div><dt>Interests</dt><dd>Cybersecurity, networking, software development</dd></div>
-        <div><dt>Goal</dt><dd>Internship</dd></div>
+        <div><dt>Looking for</dt><dd>Internship</dd></div>
       </dl>
     </div>
   </div>
@@ -538,11 +537,9 @@ footer a:hover{color:#fff}
         <p class="meta">Local tourism website</p>
         <ul class="proj-points">
           <li>A static tourism website built with HTML, CSS and JavaScript.</li>
+          <li>I set up the GitHub repository and starter project structure, and organised task allocation across the team.</li>
         </ul>
-        <div class="team">
-          <i aria-hidden="true"></i>
-          <p>Team coordination</p>
-        </div>
+        <p class="team-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Team coordination.</p>
         <ul class="chips">
           <li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li>
         </ul>
@@ -591,7 +588,7 @@ footer a:hover{color:#fff}
     <h2 class="rv">Education &amp; certifications</h2>
     <div>
       <div class="edu-row rv">
-        <div class="edu-when">2024/25 batch</div>
+        <div class="edu-when">2024/25 Batch</div>
         <div>
           <h3>B.Sc. (Hons) in Information Systems</h3>
           <p class="where">Faculty of Computing, Sabaragamuwa University of Sri Lanka · UGC selection</p>
@@ -604,9 +601,10 @@ footer a:hover{color:#fff}
           <p class="where">Strong results in business and ICT subjects</p>
           <div class="badges"><span class="badge">Z-score 1.2644</span><span class="badge">District rank 127</span></div>
           <ul class="grades">
-            <li class="grade">Accounting <b>B</b></li>
             <li class="grade">Economics <b>B</b></li>
+            <li class="grade">Accounting <b>B</b></li>
             <li class="grade">ICT <b>B</b></li>
+            <li class="grade">General English <b>B</b></li>
           </ul>
         </div>
       </div>
@@ -632,12 +630,12 @@ footer a:hover{color:#fff}
         <div class="edu-when">Certifications</div>
         <div class="certs">
           <div class="cert glow">
-            <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3 6 7.5v8.2c0 7 4.6 12.6 11 14.8 6.4-2.2 11-7.8 11-14.8V7.5z"/><path d="m12 16.5 3.5 3.5 6.5-7"/></svg>
-            <div><h4>Cybersecurity course</h4><p>IVTC · 3 months</p></div>
+            <svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#F4A300"/><path d="m10 17.5 5 5 9-10" stroke="#0E1A38" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><h4>Cybersecurity course</h4><p>IVTC · 3 months · Completed</p></div>
           </div>
           <div class="cert glow">
-            <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="7" r="3.5"/><circle cx="6.5" cy="26" r="3.5"/><circle cx="27.5" cy="26" r="3.5"/><path d="m15 10 -6.5 13M19 10l6.5 13M10 26h14"/></svg>
-            <div><h4>Computer networking course</h4><p>IVTC · 3 months</p></div>
+            <svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#F4A300"/><path d="m10 17.5 5 5 9-10" stroke="#0E1A38" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><h4>Computer networking course</h4><p>IVTC · 3 months · Completed</p></div>
           </div>
         </div>
       </div>
@@ -650,11 +648,11 @@ footer a:hover{color:#fff}
   <div class="orbit" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="contact-h rv">Let's talk about an internship.</h2>
-    <p class="contact-p rv">I'm looking for an internship, and glad to chat.</p>
+    <p class="contact-p rv">I'm open to internships, and glad to chat about cybersecurity, networking or software projects.</p>
     <a class="mail-big rv" href="mailto:jasonyaasielofficial@gmail.com">jasonyaasielofficial@gmail.com</a>
     <div class="contact-actions">
       <a href="mailto:jasonyaasielofficial@gmail.com" class="btn btn-amber">Send an email</a>
-      <a href="#" class="btn btn-ghost-w" data-cv target="_blank" rel="noopener noreferrer">Download my CV</a>
+      <a href="#" data-cv class="btn btn-ghost-w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>Download my CV</a>
       <button type="button" class="btn btn-ghost-w" id="copy-btn">Copy email address</button>
       <span id="copy-status" role="status" aria-live="polite"></span>
     </div>
@@ -669,7 +667,7 @@ footer a:hover{color:#fff}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Jason Yaasiel</span>
+    <span>© 2026 Kavalan Jason Yaasiel</span>
     <nav aria-label="Social links">
       <a href="https://linkedin.com/in/jasonyaasiel" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://instagram.com/jasonyaasiel" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -679,11 +677,30 @@ footer a:hover{color:#fff}
 </footer>
 
 <script>
-var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* =====================================================================
+   DOWNLOAD MY CV: paste your Google Drive share link between the quotes.
+   In Drive: right-click your CV > Share > General access > "Anyone with
+   the link", then Copy link. A normal Drive file link is converted to a
+   direct download automatically. Every "Download my CV" button uses it.
+   ===================================================================== */
+var CV_LINK='PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE';
 
-/* ---------- CV link: paste your Google Drive link below ---------- */
-var CV_URL='https://drive.google.com/file/d/1Ee6v4-n4ZEM-D7W34ZWhyUbyFdmczj7o/view?usp=sharing';
-[].forEach.call(document.querySelectorAll('[data-cv]'),function(a){a.setAttribute('href',CV_URL)});
+(function(){
+  var url=CV_LINK,pending=url.indexOf('PASTE_')===0;
+  var m=url.match(/drive\.google\.com\/file\/d\/([^\/?#]+)/)||url.match(/drive\.google\.com\/.*[?&]id=([^&]+)/);
+  if(m)url='https://drive.google.com/uc?export=download&id='+m[1];
+  document.querySelectorAll('[data-cv]').forEach(function(a){
+    if(pending){
+      a.setAttribute('href','#');
+      a.addEventListener('click',function(e){e.preventDefault();console.warn('Add your CV link to CV_LINK in index.html')});
+    }else{
+      a.setAttribute('href',url);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');
+    }
+  });
+})();
+</script>
+<script>
+var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Theme toggle ---------- */
 (function(){
@@ -803,7 +820,7 @@ var CV_URL='https://drive.google.com/file/d/1Ee6v4-n4ZEM-D7W34ZWhyUbyFdmczj7o/vi
   var meta={
     acc:{label:'Accounting',kind:'biz'},
     eco:{label:'Economics',kind:'biz'},
-    lead:{label:'ICT',kind:'biz'},
+    ict:{label:'ICT',kind:'biz'},
     cyb:{label:'Cybersecurity',kind:'tech'},
     net:{label:'Networking',kind:'tech'},
     db:{label:'Databases',kind:'tech'},
@@ -813,11 +830,11 @@ var CV_URL='https://drive.google.com/file/d/1Ee6v4-n4ZEM-D7W34ZWhyUbyFdmczj7o/vi
   };
   var layouts={
     desk:{vb:'0 0 600 540',fs:15,h:38,hub:{x:300,y:270,r:64},
-      pos:{acc:[92,120],eco:[84,262],lead:[104,410],cyb:[468,66],net:[508,166],db:[518,270],web:[488,374],c:[430,464],git:[268,488]},
-      extra:[['cyb','net'],['net','db'],['db','web'],['web','c'],['c','git'],['acc','eco'],['eco','lead']]},
+      pos:{acc:[92,120],eco:[84,262],ict:[104,410],cyb:[468,66],net:[508,166],db:[518,270],web:[488,374],c:[430,464],git:[268,488]},
+      extra:[['cyb','net'],['net','db'],['db','web'],['web','c'],['c','git'],['acc','eco'],['eco','ict']]},
     mob:{vb:'0 0 420 650',fs:17,h:42,hub:{x:210,y:318,r:62},
-      pos:{acc:[100,64],eco:[316,64],lead:[210,168],cyb:[112,458],net:[314,458],db:[98,530],web:[302,530],c:[132,604],git:[320,604]},
-      extra:[['cyb','net'],['db','web'],['c','git'],['cyb','db'],['net','web'],['db','c'],['web','git'],['acc','lead'],['eco','lead']]}
+      pos:{acc:[100,64],eco:[316,64],ict:[210,168],cyb:[112,458],net:[314,458],db:[98,530],web:[302,530],c:[132,604],git:[320,604]},
+      extra:[['cyb','net'],['db','web'],['c','git'],['cyb','db'],['net','web'],['db','c'],['web','git'],['acc','ict'],['eco','ict']]}
   };
 
   var raf=0;
@@ -838,7 +855,7 @@ var CV_URL='https://drive.google.com/file/d/1Ee6v4-n4ZEM-D7W34ZWhyUbyFdmczj7o/vi
 
     var hub=L.hub,nodes=[],byId={is:hub};
     Object.keys(meta).forEach(function(id){
-      var n={id:id,label:meta[id].label,kind:meta[id].kind,cert:meta[id].cert,x:L.pos[id][0],y:L.pos[id][1]};
+      var n={id:id,label:meta[id].label,kind:meta[id].kind,x:L.pos[id][0],y:L.pos[id][1]};
       nodes.push(n);byId[id]=n;
     });
 
